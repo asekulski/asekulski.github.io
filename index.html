@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Sekulski — Full-Stack Developer &amp; AI Specialist</title>
+<meta name="description" content="Alexander Sekulski. Full-stack web developer and AI specialist in Warren, Michigan. Node.js, React, Python. I evaluate generative-AI systems at Handshake AI and build web applications.">
+<style>
+  :root {
+    --paper: #f7f6f1;
+    --ink: #1c1b17;
+    --muted: #5c594f;
+    --rule: #c9c5b8;
+    --rule-heavy: #1c1b17;
+    --accent: #e04400;        /* safety orange — large marks */
+    --accent-text: #b53500;   /* darker orange for small text, AA on paper */
+    --field-bg: #efede5;
+    --mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14130f;
+      --ink: #e6e3d8;
+      --muted: #a09c8e;
+      --rule: #3a372e;
+      --rule-heavy: #e6e3d8;
+      --accent: #ff5c14;
+      --accent-text: #ff7a3d;
+      --field-bg: #1c1b15;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Asymmetric page: content column hugs the left, wide right margin on desktop */
+  .page {
+    max-width: 780px;
+    padding: 0 1.25rem 0 1.5rem;
+    margin: 0;
+  }
+  @media (min-width: 1100px) {
+    .page { margin-left: 8vw; padding-left: 0; }
+  }
+
+  a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  a:hover { color: var(--accent); }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    text-decoration: none;
+  }
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ---- Report header ---- */
+  header.report-head {
+    border-top: 3px solid var(--rule-heavy);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 0 0.55rem;
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 2rem;
+    justify-content: space-between;
+    color: var(--muted);
+  }
+  header.report-head .mono strong { color: var(--ink); font-weight: 600; }
+
+  /* ---- Masthead ---- */
+  .masthead { padding: 3.5rem 0 2.5rem; }
+  h1 {
+    font-size: clamp(2.6rem, 8.5vw, 5.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    font-weight: 750;
+    text-transform: uppercase;
+  }
+  h1 .accent-mark { color: var(--accent); }
+  .masthead .role {
+    margin-top: 1.1rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .masthead .role b { color: var(--ink); font-weight: 600; }
+
+  .currently {
+    margin-top: 2rem;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+    background: var(--field-bg);
+    padding: 0.7rem 0.9rem;
+    max-width: 40rem;
+  }
+  .currently .label { color: var(--accent-text); font-weight: 600; }
+  .currently p { font-size: 0.92rem; margin-top: 0.25rem; }
+
+  /* ---- Section index (nav) ---- */
+  nav.toc { border-top: 1px solid var(--rule); padding: 0.6rem 0 0; }
+  nav.toc ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+  }
+  nav.toc a {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  nav.toc a:hover { color: var(--accent-text); text-decoration: underline; }
+  nav.toc .num { color: var(--accent-text); margin-right: 0.4em; }
+
+  /* ---- Sections ---- */
+  section {
+    border-top: 1px solid var(--rule);
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0 1.5rem;
+  }
+  section:first-of-type { margin-top: 2.75rem; }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .sec-body { min-width: 0; }
+  h2 {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  h2::after { content: " /"; color: var(--accent-text); }
+
+  @media (max-width: 719px) {
+    section { grid-template-columns: 1fr; }
+    .sec-num { margin-bottom: 0.45rem; font-size: 1.25rem; }
+  }
+
+  .sec-body > p { max-width: 62ch; }
+  .sec-body > p + p { margin-top: 0.8rem; }
+
+  /* ---- Field rows (SUBJECT: value) ---- */
+  .fields { border-top: 1px solid var(--rule); max-width: 62ch; }
+  .fields > div {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fields dt {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 0.15rem;
+  }
+  .fields dd { font-size: 0.95rem; }
+  @media (max-width: 460px) {
+    .fields > div { grid-template-columns: 1fr; gap: 0.1rem; }
+  }
+
+  /* ---- Project entries ---- */
+  article.entry { max-width: 62ch; margin-top: 1.75rem; }
+  article.entry:first-of-type { margin-top: 0; }
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.9rem;
+    border-bottom: 2px solid var(--rule-heavy);
+    padding-bottom: 0.35rem;
+  }
+  .entry-head h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  .entry-head .designation {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--accent-text);
+  }
+  .entry p { font-size: 0.95rem; margin-top: 0.6rem; }
+  .entry .meta {
+    margin-top: 0.55rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.4rem;
+  }
+  .entry .meta span b { color: var(--ink); font-weight: 500; }
+  .todo {
+    color: var(--accent-text);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    border: 1px dashed var(--accent-text);
+    padding: 0 0.35em;
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    border-top: 3px solid var(--rule-heavy);
+    margin-top: 3.5rem;
+    padding: 0.6rem 0 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 2rem;
+    justify-content: space-between;
+    color: var(--muted);
+  }
+
+  /* ---- Print: one-page spec sheet ---- */
+  @media print {
+    :root {
+      --paper: #fff; --ink: #000; --muted: #333;
+      --rule: #999; --rule-heavy: #000;
+      --accent: #000; --accent-text: #000; --field-bg: #fff;
+    }
+    body { font-size: 10pt; }
+    .page { max-width: none; margin: 0; padding: 0; }
+    .masthead { padding: 1.2rem 0 0.8rem; }
+    h1 { font-size: 26pt; }
+    nav.toc { display: none; }
+    section { margin-top: 0.9rem; padding-top: 0.5rem; break-inside: avoid; }
+    article.entry { margin-top: 0.7rem; }
+    .currently { border-left-width: 3px; margin-top: 0.8rem; }
+    a { color: #000; text-decoration: none; }
+    .contact a[href^="mailto"]::after,
+    .contact a[href^="https"]::after { content: ""; }
+    footer { margin-top: 1rem; padding-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="report-head">
+    <span class="mono">Personnel Spec Sheet · <strong>Ref AS-26.07</strong></span>
+    <span class="mono">Rev A · Issued 2026-07-11</span>
+    <span class="mono">Sheet 1 of 1</span>
+  </header>
+
+  <div class="masthead">
+    <h1>Alexander <br>Sekulski<span class="accent-mark">.</span></h1>
+    <p class="role"><b>Full-stack web developer · AI specialist</b> — Warren, MI (metro Detroit)</p>
+
+    <div class="currently">
+      <p class="mono label">Currently</p>
+      <p>Finishing a B.S. in Computer Science (AI specialization) at Oakland University, and evaluating generative-AI systems at Handshake AI.</p>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Section index">
+    <ol>
+      <li><a href="#subject"><span class="num">01</span>Subject</a></li>
+      <li><a href="#experience"><span class="num">02</span>Experience</a></li>
+      <li><a href="#projects"><span class="num">03</span>Test articles</a></li>
+      <li><a href="#capabilities"><span class="num">04</span>Capabilities</a></li>
+      <li><a href="#contact"><span class="num">05</span>Contact</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section id="subject" aria-labelledby="h-subject">
+      <span class="sec-num" aria-hidden="true">01</span>
+      <div class="sec-body">
+        <h2 id="h-subject">Subject</h2>
+        <p>I build web applications and evaluate AI systems. I've been writing code independently since 2021 — web scrapers, browser automation, deployed personal web projects — and professionally since January 2025.</p>
+        <p>I'm completing a B.S. in Computer Science with an AI specialization at Oakland University (Honor Roll). I work in English and Polish; English is native, Polish is fluent.</p>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="h-experience">
+      <span class="sec-num" aria-hidden="true">02</span>
+      <div class="sec-body">
+        <h2 id="h-experience">Experience</h2>
+        <dl class="fields">
+          <div>
+            <dt>Organization</dt>
+            <dd>Handshake AI</dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd>January 2025 — present</dd>
+          </div>
+          <div>
+            <dt>Function</dt>
+            <dd>I evaluate generative-AI outputs against system requirements and analyze where models fail. I also build AI training data pipelines and internal web tools in Python, Node.js, and React.</dd>
+          </div>
+          <div>
+            <dt>Prior</dt>
+            <dd>Independent development since 2021: scrapers, browser automation, personal web projects shipped to production.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="h-projects">
+      <span class="sec-num" aria-hidden="true">03</span>
+      <div class="sec-body">
+        <h2 id="h-projects">Test articles</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="designation">03-A</span>
+            <h3>FitTrax</h3>
+          </div>
+          <p>Full-stack fitness tracker. I built the REST API, the React front end, and the data layer.</p>
+          <p class="meta">
+            <span><b>Stack:</b> Node.js · Express · React · MongoDB</span>
+            <span><b>Repo:</b> <span class="todo">[TODO: link]</span></span>
+          </p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="designation">03-B</span>
+            <h3>LevelCrafter AI</h3>
+          </div>
+          <p>Procedural game-level generator. A trained model produces playable level layouts instead of hand-authored ones.</p>
+          <p class="meta">
+            <span><b>Stack:</b> Python · TensorFlow</span>
+            <span><b>Repo:</b> <span class="todo">[TODO: link]</span></span>
+          </p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="designation">03-C</span>
+            <h3>University Agile team project</h3>
+          </div>
+          <p>Full-stack web app built with a student team on an Agile cadence — sprints, standups, and peer code reviews on every merge.</p>
+          <p class="meta">
+            <span><b>Stack:</b> Full-stack web</span>
+            <span><b>Repo:</b> <span class="todo">[TODO: link]</span></span>
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="capabilities" aria-labelledby="h-capabilities">
+      <span class="sec-num" aria-hidden="true">04</span>
+      <div class="sec-body">
+        <h2 id="h-capabilities">Capabilities</h2>
+        <dl class="fields">
+          <div>
+            <dt>Web</dt>
+            <dd>HTML · CSS · JavaScript · React</dd>
+          </div>
+          <div>
+            <dt>Backend</dt>
+            <dd>Node.js · Express · Python · FastAPI · Flask</dd>
+          </div>
+          <div>
+            <dt>Data</dt>
+            <dd>SQL · MySQL · MongoDB</dd>
+          </div>
+          <div>
+            <dt>Infrastructure</dt>
+            <dd>AWS · Docker · Git</dd>
+          </div>
+          <div>
+            <dt>AI</dt>
+            <dd>Model evaluation · AI training data pipelines</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>English (native) · Polish (fluent)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="h-contact" class="contact">
+      <span class="sec-num" aria-hidden="true">05</span>
+      <div class="sec-body">
+        <h2 id="h-contact">Contact</h2>
+        <dl class="fields">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:asekulski21@protonmail.com">asekulski21@protonmail.com</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/asekulski">github.com/asekulski</a></dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>Warren, Michigan — metro Detroit</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="mono">Last updated 2026-07-11</span>
+    <span class="mono">Single HTML file · no trackers · no external requests</span>
+    <span class="mono">End of report</span>
+  </footer>
+
+</div>
+</body>
+</html>
